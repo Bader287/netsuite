@@ -1,0 +1,9 @@
+{
+  "name": "NetFusion Max iOS",
+  "short_name": "NetFusion Max",
+  "start_url": "/ios/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "description": "NetFusion Max for iPhone — Speed & Bufferbloat Grader, Game Ping Matrix, and Encrypted DNS Shield."
+}

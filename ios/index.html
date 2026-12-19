@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NetFusion Max">
+  <meta name="theme-color" content="#070b14">
+  <link rel="manifest" href="manifest.json">
+  <title>⚡ NetFusion Max — iPhone Edition</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1526;
+      --card: #131c31;
+      --border: #23304c;
+      --cyan: #00f5d4;
+      --blue: #00b4ff;
+      --green: #00ff88;
+      --amber: #ffbe0b;
+      --coral: #f43f5e;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0 18px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--cyan); }
+    .pill {
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(0,245,212,0.14); color: var(--cyan); border: 1px solid rgba(0,245,212,0.35);
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 6px;
+    }
+    h2 { font-size: 1.05rem; margin-bottom: 6px; }
+    p.sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: none;
+      font-size: 0.94rem; font-weight: 800; cursor: pointer; text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-cyan { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #04151c; }
+    .btn-green { background: linear-gradient(135deg, #059669, var(--green)); color: #031912; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; text-align: center;
+    }
+    .kpi small { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+    .kpi strong { font-size: 1.15rem; font-family: ui-monospace, monospace; color: var(--cyan); }
+    .grade { font-size: 1.8rem !important; color: var(--green) !important; }
+    .rows { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface); padding: 9px 12px; border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .row code { font-family: ui-monospace, monospace; color: var(--green); font-weight: 700; }
+    .tip {
+      font-size: 0.8rem; color: var(--muted); background: rgba(0,245,212,0.06);
+      border: 1px solid rgba(0,245,212,0.25); border-radius: 12px; padding: 12px; margin-bottom: 14px;
+    }
+    .back { display: inline-block; color: var(--muted); font-size: 0.82rem; text-decoration: none; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⚡ NetFusion <span>Max</span></div>
+    <span class="pill">iPhone Edition v2.5</span>
+  </header>
+
+  <div class="tip">
+    <strong>Add as Free iPhone App (Never Expires):</strong> In Safari, tap <strong>Share (↑)</strong> &rarr; <strong>Add to Home Screen</strong>. Or download the native SwiftUI <strong>.IPA</strong> below for Sideloadly / SideStore.
+  </div>
+
+  <!-- 1-Click Encrypted DNS Shield -->
+  <section class="card">
+    <div class="eyebrow">🛡️ NATIVE iOS DNS SHIELD (100% FREE)</div>
+    <h2>Encrypted DNS-over-HTTPS (Cloudflare 1.1.1.1)</h2>
+    <p class="sub">Bypasses ISP UDP/53 DNS proxies on Wi-Fi and 4G/5G natively inside iOS — zero VPN battery drain and never expires.</p>
+    <a class="btn btn-green" href="../downloads/NetFusionMax_iOS_DNS.mobileconfig">
+      ⚡ Install iPhone Encrypted DNS Profile
+    </a>
+    <p class="sub" style="margin-top:8px;margin-bottom:0;font-size:0.76rem;">
+      After tapping Allow: open <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> &rarr; tap <strong>NetFusion Max</strong> &rarr; Install.
+    </p>
+  </section>
+
+  <!-- Speed & Bufferbloat Grader -->
+  <section class="card">
+    <div class="eyebrow">⚡ SPEED &amp; BUFFERBLOAT GRADER</div>
+    <h2>Live Throughput &amp; Latency Under Load</h2>
+    <p class="sub">Measures real download Mbps, idle latency, loaded latency, and assigns an A+ through F Bufferbloat grade.</p>
+    <button class="btn btn-cyan" id="run-speed-btn" onclick="runSpeedTest()">▶ Run Speed &amp; Bufferbloat Test</button>
+    <div class="kpi-grid">
+      <div class="kpi"><small>DOWNLOAD</small><strong id="sp-dl">--</strong></div>
+      <div class="kpi"><small>BLOAT DELTA</small><strong id="sp-delta">--</strong></div>
+      <div class="kpi"><small>GRADE</small><strong class="grade" id="sp-grade">--</strong></div>
+    </div>
+  </section>
+
+  <!-- Game & Cloud Ping Matrix -->
+  <section class="card">
+    <div class="eyebrow">🎮 GAME &amp; CLOUD PING MATRIX</div>
+    <h2>Probe 6 Global Edge Servers</h2>
+    <p class="sub">Tests live HTTPS edge responsiveness from your iPhone's current Wi-Fi or 4G/5G connection.</p>
+    <button class="btn btn-outline" id="run-ping-btn" onclick="runPingMatrix()">📡 Probe Servers Now</button>
+    <div class="rows" id="ping-rows"></div>
+  </section>
+
+  <!-- Native SwiftUI IPA Download -->
+  <section class="card">
+    <div class="eyebrow">🍎 NATIVE SWIFTUI iOS APP (.IPA)</div>
+    <h2>Sideloadable iOS App (Sideloadly / SideStore)</h2>
+    <p class="sub">Includes native Wi-Fi vs. 4G byte FUP monitor, AI EWMA spike detector, Speed &amp; Bufferbloat Lab, and Ping Matrix.</p>
+    <a class="btn btn-outline" href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_iOS_v2.5.ipa" download>
+      ⬇ Download NetFusionMax_iOS_v2.5.ipa
+    </a>
+  </section>
+
+  <a class="back" href="../">&larr; Back to NetFusion Max Downloads</a>
+
+  <script>
+    async function probeMs(url) {
+      const t0 = performance.now();
+      try {
+        await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' });
+        return Math.round(performance.now() - t0);
+      } catch {
+        return null;
+      }
+    }
+
+    async function runSpeedTest() {
+      const btn = document.getElementById('run-speed-btn');
+      btn.disabled = true;
+      btn.textContent = 'Testing idle ping...';
+      const idleSamples = [];
+      for (let i = 0; i < 3; i++) {
+        const ms = await probeMs('https://1.1.1.1/cdn-cgi/trace');
+        if (ms !== null) idleSamples.push(ms);
+      }
+      const idle = idleSamples.length ? Math.round(idleSamples.reduce((a,b)=>a+b,0) / idleSamples.length) : 25;
+
+      btn.textContent = 'Downloading & probing loaded ping...';
+      const loadedSamples = [];
+      let stop = false;
+      const pinger = (async () => {
+        while (!stop) {
+          const ms = await probeMs('https://1.1.1.1/cdn-cgi/trace');
+          if (ms !== null) loadedSamples.push(ms);
+          await new Promise(r => setTimeout(r, 250));
+        }
+      })();
+
+      let mbps = 0;
+      const t0 = performance.now();
+      try {
+        const resp = await fetch('https://speed.cloudflare.com/__down?bytes=5000000&_t=' + Date.now(), { cache: 'no-store' });
+        const buf = await resp.arrayBuffer();
+        const sec = Math.max(0.1, (performance.now() - t0) / 1000);
+        mbps = (buf.byteLength * 8) / (sec * 1e6);
+      } catch {
+        mbps = 0;
+      } finally {
+        stop = true;
+        await pinger;
+      }
+
+      const loaded = loadedSamples.length ? Math.round(loadedSamples.reduce((a,b)=>a+b,0) / loadedSamples.length) : idle;
+      const delta = Math.max(0, loaded - idle);
+      const grade = delta <= 5 ? 'A+' : delta <= 15 ? 'A' : delta <= 35 ? 'B' : delta <= 65 ? 'C' : delta <= 120 ? 'D' : 'F';
+
+      document.getElementById('sp-dl').textContent = mbps > 0 ? mbps.toFixed(1) + ' Mbps' : 'Blocked';
+      document.getElementById('sp-delta').textContent = '+' + delta + ' ms';
+      document.getElementById('sp-grade').textContent = grade;
+      btn.disabled = false;
+      btn.textContent = '▶ Re-run Speed & Bufferbloat Test';
+    }
+
+    async function runPingMatrix() {
+      const btn = document.getElementById('run-ping-btn');
+      const box = document.getElementById('ping-rows');
+      btn.disabled = true;
+      btn.textContent = 'Probing 6 servers...';
+      const targets = [
+        ['Cloudflare Edge', 'https://1.1.1.1/cdn-cgi/trace'],
+        ['Google Cloud', 'https://www.google.com/generate_204'],
+        ['Riot Games', 'https://riotgames.com/favicon.ico'],
+        ['Steam CDN', 'https://store.steampowered.com/favicon.ico'],
+        ['Discord', 'https://discord.com/favicon.ico'],
+        ['GitHub', 'https://github.com/favicon.ico']
+      ];
+      const res = await Promise.all(targets.map(async ([name, url]) => {
+        const a = await probeMs(url);
+        const b = await probeMs(url);
+        const avg = (a !== null && b !== null) ? Math.round((a + b) / 2) : (a ?? b);
+        return { name, avg };
+      }));
+      res.sort((x, y) => (x.avg ?? 9999) - (y.avg ?? 9999));
+      box.innerHTML = res.map(r => `<div class="row"><span>${r.name}</span><code>${r.avg !== null ? r.avg + ' ms' : 'Timeout'}</code></div>`).join('');
+      btn.disabled = false;
+      btn.textContent = '📡 Re-probe Servers';
+    }
+  </script>
+</body>
+</html>

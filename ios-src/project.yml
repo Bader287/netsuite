@@ -1,0 +1,39 @@
+name: NetFusionMax
+options:
+  bundleIdPrefix: com.netfusionmax
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "2.5.0"
+    CURRENT_PROJECT_VERSION: "250"
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  NetFusionMax:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.netfusionmax.ios
+        PRODUCT_NAME: NetFusionMax
+        INFOPLIST_FILE: Sources/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+  NetFusionMaxTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: NetFusionMax
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.netfusionmax.ios.tests
+        GENERATE_INFOPLIST_FILE: YES

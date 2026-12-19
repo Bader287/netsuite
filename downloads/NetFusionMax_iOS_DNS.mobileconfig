@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+                <key>ServerAddresses</key>
+                <array>
+                    <string>1.1.1.1</string>
+                    <string>1.0.0.1</string>
+                    <string>2606:4700:4700::1111</string>
+                    <string>2606:4700:4700::1001</string>
+                </array>
+                <key>ServerURL</key>
+                <string>https://cloudflare-dns.com/dns-query</string>
+            </dict>
+            <key>OnDemandRules</key>
+            <array>
+                <dict>
+                    <key>Action</key>
+                    <string>Connect</string>
+                </dict>
+            </array>
+            <key>PayloadDescription</key>
+            <string>Enables native Encrypted DNS-over-HTTPS (Cloudflare 1.1.1.1) on Wi-Fi and 4G/5G to bypass ISP UDP/53 DNS interception.</string>
+            <key>PayloadDisplayName</key>
+            <string>NetFusion Max Encrypted DNS (DoH)</string>
+            <key>PayloadIdentifier</key>
+            <string>com.netfusionmax.ios.dns.doh</string>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadUUID</key>
+            <string>9A6D4C21-2B7E-4F81-B112-8C2D7F5E2501</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>Zero-battery native iOS Encrypted DNS-over-HTTPS profile by NetFusion Max. Bypasses ISP UDP/53 DNS proxies on both Wi-Fi and 4G/5G.</string>
+    <key>PayloadDisplayName</key>
+    <string>NetFusion Max — Encrypted DNS Shield</string>
+    <key>PayloadIdentifier</key>
+    <string>com.netfusionmax.ios.profile.dns</string>
+    <key>PayloadOrganization</key>
+    <string>NetFusion Max</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>5E3F91A4-8C2D-491F-A098-3D7C1B2A2500</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
