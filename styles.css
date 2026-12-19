@@ -296,6 +296,27 @@ nav {
   transform: translateY(-2px);
 }
 
+.btn-android {
+  background: linear-gradient(135deg, #059669 0%, #00d48a 100%);
+  color: #031912;
+  padding: 15px 24px;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 28px rgba(0, 212, 138, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-android:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 255, 136, 0.42);
+}
+
 .trust-bar {
   margin-top: 28px;
   display: flex;
@@ -866,6 +887,21 @@ code {
   gap: 24px;
 }
 
+.download-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.download-card.featured-android {
+  border-color: rgba(0, 255, 136, 0.45);
+  box-shadow: 0 12px 45px rgba(0, 255, 136, 0.1);
+}
+
+.dl-badge.android {
+  background: rgba(0, 255, 136, 0.14);
+  color: var(--accent-green);
+  border-color: rgba(0, 255, 136, 0.4);
+}
+
 .download-card {
   background: var(--bg-card-solid);
   border: 1px solid var(--border);
@@ -1178,7 +1214,7 @@ footer {
   .kpi-row {
     grid-template-columns: repeat(2, 1fr);
   }
-  .features-grid, .setup-grid {
+  .features-grid, .setup-grid, .download-grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
   .stats-grid {
@@ -1205,7 +1241,7 @@ footer {
   .nav-links.open {
     display: flex;
   }
-  .charts-row, .lab-grid, .features-grid, .download-grid, .setup-grid, .cl-grid {
+  .charts-row, .lab-grid, .features-grid, .download-grid, .download-grid-3, .setup-grid, .cl-grid {
     grid-template-columns: 1fr;
   }
   .s-head, .s-row {
