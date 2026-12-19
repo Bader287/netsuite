@@ -1,87 +1,58 @@
-# ⚡ NetFusion Max (v2.0 Unified Edition)
+# ⚡ NetFusion Max (v2.5 — Flagship Zero-Lag Edition)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-brightgreen.svg)]()
-[![Release](https://img.shields.io/badge/Release-v2.0-orange.svg)](https://github.com/Bader287/netsuite/releases/tag/v2.0)
+[![Release](https://img.shields.io/badge/Release-v2.5-00f5d4.svg)](https://github.com/Bader287/netsuite/releases/tag/v2.5)
 [![Website](https://img.shields.io/badge/Live_Site-Vercel-black.svg)](https://netsuite-one.vercel.app)
 
-> **All-in-One Multi-Wi-Fi Aggregator & Bandwidth FUP Guardian.**  
-> Track per-Wi-Fi data spend, prevent ISP FUP slowdowns, bond multiple network adapters into one strong connection, and freeze heavy background apps with zero progress loss.
+> **All-in-One AI Wi-Fi Optimizer, Multi-Link Channel Bonding & Bandwidth FUP Command Center.**  
+> Zero-lag 8-page neon desktop interface (`0.15 ms` frame time), Bufferbloat grading (`A+`–`F`), concurrent Game Ping Matrix, multi-Wi-Fi bonding & traffic steering, live TCP socket inspection, and per-adapter FUP quota protection.
 
 🌐 **Live Download Website:** [https://netsuite-one.vercel.app](https://netsuite-one.vercel.app)
 
 ---
 
-## 🚀 Unified Architecture
+## 📥 Downloads (v2.5 — Dec 2026)
 
-NetFusion Max merges **NetGuardian** and **NetFusion** into a unified, dark-mode command center:
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   ⚡ NETFUSION MAX (v2.0 UNIFIED)                      │
-├────────────────────────────────────────────────────────────────────────┤
-│ 📡 Multi-Wi-Fi & FUP Monitor │ 🚀 Channel Bonding │ 📊 Per-App Audit   │
-├──────────────────────────────┼────────────────────┼────────────────────┤
-│ • Per-Adapter Data Spent (GB)│ • Boost Mode (RR)  │ • Per-App Usage MB │
-│ • Dual Progress (Cap & FUP)  │ • Control Mode     │ • Interface Used   │
-│ • Live Upload / Download Spd │ • 1-Click Proxy    │ • Kernel Freezing  │
-│ • Latency / Health Watchdog  │ • Auto-Failover    │ • Auto-Pause Rules │
-└──────────────────────────────┴────────────────────┴────────────────────┘
-```
+| Platform | Format | Size | Link |
+| :--- | :--- | :--- | :--- |
+| **Windows 10 / 11** | Standalone Executable (`.exe`) | 30.6 MB | [Download NetFusionMax_Windows_v2.5.zip](https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip) |
+| **macOS & Linux** | Python Cross-Platform Source | 85 KB | [Download NetFusionMax_CrossPlatform_v2.5.zip](https://netsuite-one.vercel.app/downloads/NetFusionMax_CrossPlatform_v2.5.zip) |
 
 ---
 
-## ✨ Key Features
+## ✨ Key Features in v2.5
 
-1. **📡 Individual Per-Wi-Fi FUP & Quota Tracking**
-   - Independent dual progress bars for each detected Wi-Fi adapter or mobile hotspot.
-   - Live speed (KB/s or MB/s), daily usage, and ping latency per adapter.
-   - Customizable daily caps and FUP warning thresholds for every connection.
-
-2. **🚀 Multi-Wi-Fi Bonding & Traffic Steering**
-   - **Boost Mode (Channel Bonding):** Merges available Wi-Fi streams round-robin for combined throughput and seamless failover.
-   - **Control Mode (Traffic Steering):** Steers heavy downloads to Wi-Fi 1, while dedicating low-latency Wi-Fi 2 to Discord, Zoom, and Games.
-   - **1-Click System Proxy:** Routes all Windows network traffic through the bonded engine with instant WinINet broadcast notification.
-
-3. **📊 Per-App Network Audit & Safe Freezing**
-   - Live table of running network processes showing data consumed today and which adapter they use.
-   - Non-destructive kernel suspension (`psutil.Process.suspend()`) to freeze heavy apps (Steam, Epic, Riot, Torrents) with zero download progress loss.
-   - Automatic freeze trigger when approaching FUP slowdown limits.
+- **🧠 AI Wi-Fi Optimizer & Gaming Mode:** Physical radio telemetry (Signal %, RSSI dBm, Band, Channel, PHY speed), WLAN AutoConfig channel lock (fixes 60s scan ping spikes), smart DNS benchmarking, Riot/Epic update repair, and 1-click per-app Wi-Fi boost.
+- **⚡ Speed & Bufferbloat Grader (`A+`–`F`):** Measures real download Mbps, idle vs. loaded ping delta, and analyzes nearby 2.4 GHz / 5 GHz Wi-Fi channel congestion.
+- **🎮 Game & Cloud Ping Matrix:** Concurrently probes 8 endpoints (Riot Games, Steam, Discord, Cloudflare, Google, Quad9, Twitch, GitHub) in under 1 second.
+- **🚀 Multi-Wi-Fi Bonding & Steering:** Boost Mode (round-robin channel bonding with auto-failover) and Control Mode (dedicate Wi-Fi 2 exclusively to games & voice).
+- **📡 Per-Wi-Fi FUP Quota Guardian:** Independent daily caps & FUP warnings per adapter, lossless kernel app freezing, midnight auto-reset, and 1-click `.txt`/`.json` diagnostic export.
+- **🔌 Live Socket Inspector & Mini HUD:** Inspect active TCP/UDP connections, kill runaway `ESTABLISHED` TCP sockets in 1 click, toggle the draggable always-on-top Mini HUD (`Ctrl+M`), and restore defaults anytime with 1-click Factory Reset.
 
 ---
 
-## 📥 Downloads
+## 💻 Quick Start
 
-| Platform | Format | Link |
-| :--- | :--- | :--- |
-| **Windows 10 / 11** | Standalone Executable (`.exe`) | [Download NetFusionMax Windows v2.0](https://github.com/Bader287/netsuite/releases/download/v2.0/NetFusionMax_Windows_v2.0.zip) |
-| **macOS & Linux** | Python Cross-Platform Source | [Download Cross-Platform Package](https://netsuite-one.vercel.app/downloads/NetFusionMax_CrossPlatform_v2.0.zip) |
-
----
-
-## 💻 Quick Start Guide
-
-### 🪟 Windows (Pre-compiled Executable)
-1. Download `NetFusionMax_Windows_v2.0.zip`.
-2. Extract and run **`NetFusionMax.exe`** directly (no Python or dependencies required).
+### 🪟 Windows 10 / 11
+1. Download and extract **`NetFusionMax_Windows_v2.5.zip`**.
+2. Double-click **`NetFusionMax.exe`** (no Python or installation needed).
 
 ### 🍎 macOS / 🐧 Linux
 ```bash
-unzip NetFusionMax_CrossPlatform_v2.0.zip
-pip install psutil customtkinter
+unzip NetFusionMax_CrossPlatform_v2.5.zip
+pip3 install psutil customtkinter
 python3 netfusion_max_app.py
 ```
 
 ---
 
-## 🔒 Full Security & Privacy Guarantee
-
-- **100% Offline-First:** Runs exclusively on `127.0.0.1`. No telemetry, external servers, or tracking.
-- **Code Protected:** Distributed as pre-compiled standalone binary on Windows so end users cannot view or alter internal source code.
-- **Atomic State Persistence:** All data writes use atomic file replacement to prevent data corruption during sudden shutdowns.
+## 🔒 Privacy & Security
+- **100% Offline-First:** Runs locally on `127.0.0.1` with zero telemetry or tracking.
+- **Verified:** 36/36 automated unit & integration tests passing.
+- **Safe Rollback:** Pre-optimization snapshot + 1-click Factory Reset (`RESTORE_NETWORK_DEFAULTS.bat` included).
 
 ---
 
 ## 📄 License
-
 Distributed under the MIT License. See [LICENSE](LICENSE) for details.

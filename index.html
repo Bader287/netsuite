@@ -3,26 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NetFusion Max | All-in-One Multi-Wi-Fi Aggregator & Bandwidth Guardian</title>
-  <meta name="description" content="All-in-one desktop network utility: track per-Wi-Fi bandwidth spend and FUP slowdown limits, bond multiple Wi-Fi connections, and freeze heavy apps safely.">
+  <title>NetFusion Max v2.5 — AI Wi-Fi Optimizer, Multi-Link Bonding & FUP Command Center</title>
+  <meta name="description" content="Download NetFusion Max v2.5 Flagship Zero-Lag Edition: AI Wi-Fi optimization, Bufferbloat grading, multi-Wi-Fi channel bonding, per-adapter FUP quota tracking, and live TCP socket inspection.">
+  <meta name="theme-color" content="#070b14">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header>
     <div class="container">
       <nav>
         <a href="#" class="logo">
-          ⚡ <span>NetFusion Max</span>
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">NetFusion <strong>Max</strong></span>
+          <span class="logo-ver">v2.5</span>
         </a>
         <ul class="nav-links">
+          <li><a href="#preview">Preview</a></li>
           <li><a href="#features">Features</a></li>
-          <li><a href="#per-wifi">Per-Wi-Fi Tracking</a></li>
-          <li><a href="#bonding">Bonding Engine</a></li>
-          <li><a href="#setup">Setup Guide</a></li>
-          <li><a href="https://github.com/Bader287/netsuite/releases/download/v2.0/NetFusionMax_Windows_v2.0.zip" class="btn-nav">Download v2.0</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#setup">Setup</a></li>
+          <li><a href="#changelog">What's New</a></li>
+          <li>
+            <a href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip" class="btn-nav">
+              Download v2.5
+            </a>
+          </li>
         </ul>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
       </nav>
     </div>
   </header>
@@ -30,174 +42,469 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-pill">🧠 Version 2.1 AI Edition &bull; AI Wi-Fi Optimizer &amp; Multi-Link Bonding</div>
-      <h1>Intelligent AI Wi-Fi Optimization.<br><span class="gradient-text">Gaming Latency, Bonding &amp; FUP Quotas.</span></h1>
-      <p>The unified desktop suite featuring AI-powered Wi-Fi prioritization, smart DNS benchmarking, multi-socket channel bonding, and per-adapter FUP quota tracking.</p>
-      
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        Version 2.5 Flagship Zero-Lag Edition &bull; 0.15ms UI Engine &bull; Dec 2026
+      </div>
+
+      <h1>
+        Zero-Lag AI Wi-Fi Optimizer.<br>
+        <span class="gradient-text">Bonding, Bufferbloat &amp; FUP Control.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        One standalone desktop command center for Windows, macOS, and Linux. Eliminate gaming ping spikes, grade bufferbloat, bond multiple Wi-Fi adapters, audit live TCP sockets, and enforce per-adapter FUP quotas — 100% offline with zero telemetry.
+      </p>
+
       <div class="hero-actions">
-        <a id="windows-download" href="https://github.com/Bader287/netsuite/releases/download/v2.0/NetFusionMax_Windows_v2.0.zip" class="btn-primary" download>
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          Download Windows App (.EXE)
+        <a id="primary-download" href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip" class="btn-primary" download>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path></svg>
+          <span id="primary-download-label">Download NetFusion Max for Windows</span>
+          <span id="primary-download-meta" class="btn-meta">.EXE &bull; 30.6 MB</span>
         </a>
-        <a href="downloads/NetFusionMax_CrossPlatform_v2.0.zip" class="btn-secondary" download>
-          macOS & Linux Package
+        <a id="secondary-download" href="downloads/NetFusionMax_CrossPlatform_v2.5.zip" class="btn-secondary" download>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          <span id="secondary-download-label">macOS &amp; Linux Source (.ZIP)</span>
         </a>
       </div>
 
-      <div class="os-compatibility">
-        Supported Platforms: Windows 10/11 (1-Click Standalone) &bull; macOS Sonoma/Ventura &bull; Ubuntu/Debian/Arch Linux
+      <div class="trust-bar">
+        <span>🪟 Windows 10/11 Standalone (No Python Needed)</span>
+        <span>🔒 100% Offline &bull; Zero Telemetry</span>
+        <span>✅ 36/36 Automated Tests Passing</span>
+        <span>♻️ 1-Click Factory Reset</span>
       </div>
     </div>
   </section>
 
-  <!-- Apps Showcase Section -->
-  <section class="showcase" id="features">
+  <!-- Interactive Command Center Preview -->
+  <section class="preview-section" id="preview">
+    <div class="container">
+      <div class="app-window">
+        <div class="window-topbar">
+          <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="window-title">⚡ NetFusion Max v2.5 — AI Wi-Fi Optimizer &amp; Network Command Center</div>
+          <div class="window-badges">
+            <span class="win-badge badge-live">🛡️ ADMIN</span>
+            <span class="win-badge">📌 Mini HUD (Ctrl+M)</span>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <!-- Sidebar -->
+          <aside class="mock-sidebar">
+            <div class="sidebar-label">COMMAND CENTER</div>
+            <button class="side-item active" data-tab="dashboard"><span class="side-bar"></span>🧠 AI Dashboard</button>
+            <button class="side-item" data-tab="lab"><span class="side-bar"></span>⚡ Speed &amp; Ping Lab</button>
+            <button class="side-item" data-tab="bonding"><span class="side-bar"></span>🚀 Channel Bonding</button>
+            <button class="side-item" data-tab="fup"><span class="side-bar"></span>📡 Multi-Wi-Fi &amp; FUP</button>
+            <button class="side-item" data-tab="sockets"><span class="side-bar"></span>🔌 App &amp; Socket Audit</button>
+
+            <div class="sidebar-foot">
+              <div class="sf-row"><span>Wi-Fi 1 (5 GHz)</span><strong class="txt-green">94% • 18ms</strong></div>
+              <div class="sf-row"><span>Wi-Fi 2 (USB)</span><strong class="txt-cyan">88% • 24ms</strong></div>
+              <div class="sf-row"><span>UI Tick</span><strong class="txt-muted">0.15 ms</strong></div>
+            </div>
+          </aside>
+
+          <!-- Dynamic Stage -->
+          <div class="mock-stage">
+            <!-- Tab 1: AI Dashboard -->
+            <div class="stage-panel active" id="tab-dashboard">
+              <div class="kpi-row">
+                <div class="kpi-card stripe-cyan">
+                  <span class="kpi-label">ACTIVE PROFILE</span>
+                  <strong class="kpi-val">🎮 Gaming Mode</strong>
+                  <small class="txt-green">WLAN Lock Active • 0 Jitter</small>
+                </div>
+                <div class="kpi-card stripe-green">
+                  <span class="kpi-label">LIVE DOWNLOAD</span>
+                  <strong class="kpi-val">142.8 Mbps</strong>
+                  <small class="txt-muted">Bonded 2 Adapters • Peak 168</small>
+                </div>
+                <div class="kpi-card stripe-blue">
+                  <span class="kpi-label">LIVE LATENCY</span>
+                  <strong class="kpi-val">17 ms</strong>
+                  <small class="txt-green">Jitter ±1.2 ms • Cloudflare DNS</small>
+                </div>
+                <div class="kpi-card stripe-amber">
+                  <span class="kpi-label">FUP GUARDIAN</span>
+                  <strong class="kpi-val">11.4 / 20 GB</strong>
+                  <small class="txt-muted">57% Daily Quota • Safe</small>
+                </div>
+              </div>
+
+              <div class="charts-row">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <span>Real-Time Throughput Sparkline</span>
+                    <span class="txt-cyan">▼ 142.8 Mbps &nbsp; ▲ 31.4 Mbps</span>
+                  </div>
+                  <svg class="sparkline" viewBox="0 0 320 84" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="dlGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.38"/>
+                        <stop offset="100%" stop-color="#00f5d4" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,62 L24,55 L48,48 L72,52 L96,35 L120,28 L144,33 L168,20 L192,24 L216,15 L240,18 L264,12 L288,16 L320,10 L320,84 L0,84 Z" fill="url(#dlGrad)"/>
+                    <path d="M0,62 L24,55 L48,48 L72,52 L96,35 L120,28 L144,33 L168,20 L192,24 L216,15 L240,18 L264,12 L288,16 L320,10" fill="none" stroke="#00f5d4" stroke-width="2.2"/>
+                    <path d="M0,74 L32,71 L64,69 L96,65 L128,67 L160,61 L192,63 L224,58 L256,60 L288,56 L320,58" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  </svg>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <span>Live Latency Timeline</span>
+                    <span class="txt-green">17 ms Avg • 0% Loss</span>
+                  </div>
+                  <svg class="sparkline" viewBox="0 0 320 84" preserveAspectRatio="none">
+                    <line x1="0" y1="28" x2="320" y2="28" stroke="#1e293b" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="56" x2="320" y2="56" stroke="#1e293b" stroke-dasharray="3 3"/>
+                    <path d="M0,44 L25,42 L50,45 L75,41 L100,43 L125,40 L150,42 L175,39 L200,41 L225,40 L250,42 L275,39 L300,40 L320,39" fill="none" stroke="#00ff88" stroke-width="2.2"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Speed & Ping Lab -->
+            <div class="stage-panel" id="tab-lab">
+              <div class="lab-grid">
+                <div class="grade-box">
+                  <span class="kpi-label">BUFFERBLOAT GRADE</span>
+                  <div class="grade-letter">A+</div>
+                  <p>Idle: <strong>16 ms</strong> &rarr; Loaded: <strong>19 ms</strong> (+3 ms delta)</p>
+                  <span class="chip-green">Recommended 5 GHz Channel: 36 / 149</span>
+                </div>
+                <div class="matrix-box">
+                  <div class="chart-head"><span>🎮 Game &amp; Cloud Ping Matrix</span><span class="txt-green">8/8 Online</span></div>
+                  <div class="matrix-rows">
+                    <div class="m-row"><span>Riot Games (EUW)</span><span class="txt-green">24 ms • ±1ms</span></div>
+                    <div class="m-row"><span>Cloudflare (1.1.1.1)</span><span class="txt-green">14 ms • ±0.8ms</span></div>
+                    <div class="m-row"><span>Steam CDN</span><span class="txt-green">21 ms • ±1.4ms</span></div>
+                    <div class="m-row"><span>Discord Voice</span><span class="txt-cyan">27 ms • ±1.6ms</span></div>
+                    <div class="m-row"><span>Twitch Ingest</span><span class="txt-cyan">31 ms • ±2.0ms</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Channel Bonding -->
+            <div class="stage-panel" id="tab-bonding">
+              <div class="lab-grid">
+                <div class="matrix-box">
+                  <div class="chart-head"><span>⚡ Boost Mode (Multi-Socket Bonding)</span><span class="txt-green">RUNNING</span></div>
+                  <p class="panel-desc">Round-robin TCP socket bonding across active interfaces with automatic sub-second failover and <code>TCP_NODELAY</code>.</p>
+                  <div class="m-row"><span>System Proxy</span><span class="txt-cyan">127.0.0.1:8888 (Active)</span></div>
+                  <div class="m-row"><span>Active Tunnels</span><span class="txt-green">42 Sockets</span></div>
+                </div>
+                <div class="matrix-box">
+                  <div class="chart-head"><span>🎛️ Control Mode (Link 2 Steering)</span><span class="txt-cyan">DEDICATED</span></div>
+                  <p class="panel-desc">Assign latency-sensitive games &amp; voice apps exclusively to Wi-Fi 2 while bulk downloads stay on Wi-Fi 1.</p>
+                  <div class="chip-row">
+                    <span class="chip-cyan">VALORANT.exe</span>
+                    <span class="chip-cyan">LeagueClient.exe</span>
+                    <span class="chip-cyan">Discord.exe</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Multi-Wi-Fi & FUP -->
+            <div class="stage-panel" id="tab-fup">
+              <div class="fup-card">
+                <div class="chart-head"><span>📡 Wi-Fi 1 — Home Fiber (5 GHz • Ch 36)</span><span class="txt-green">11.4 GB / 28.0 GB</span></div>
+                <div class="progress-track"><div class="progress-fill fill-cyan" style="width:41%"></div></div>
+                <small class="txt-muted">FUP Slowdown Threshold: 20.0 GB &bull; Auto-Freeze Armed</small>
+              </div>
+              <div class="fup-card">
+                <div class="chart-head"><span>📱 Wi-Fi 2 — Mobile Hotspot / USB Tether</span><span class="txt-amber">3.2 GB / 5.0 GB</span></div>
+                <div class="progress-track"><div class="progress-fill fill-amber" style="width:64%"></div></div>
+                <small class="txt-muted">FUP Warning at 4.0 GB &bull; 1-Click TXT/JSON Report Export Ready</small>
+              </div>
+            </div>
+
+            <!-- Tab 5: Live Socket Audit -->
+            <div class="stage-panel" id="tab-sockets">
+              <div class="socket-table">
+                <div class="s-head">
+                  <span>Process</span><span>Proto</span><span>Remote Endpoint</span><span>State</span><span>Action</span>
+                </div>
+                <div class="s-row">
+                  <span>VALORANT-Win64.exe</span><span>UDP</span><span>162.249.72.18:7012</span><span class="txt-green">BOOSTED</span><span class="s-btn ok">Priority</span>
+                </div>
+                <div class="s-row">
+                  <span>steam.exe</span><span>TCP</span><span>155.133.248.34:443</span><span class="txt-amber">ESTABLISHED</span><span class="s-btn kill">Kill TCP</span>
+                </div>
+                <div class="s-row">
+                  <span>OneDrive.exe</span><span>TCP</span><span>13.107.42.16:443</span><span class="txt-muted">FROZEN</span><span class="s-btn">Resume</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window-footer">
+          <span>Engine: Healthy &bull; 2 Adapters Active &bull; Proxy: 127.0.0.1:8888</span>
+          <span>Shortcuts: Ctrl+1..8 Pages &bull; Ctrl+M Mini HUD &bull; F5 Refresh</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance Strip -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">0.15 ms</div>
+          <div class="stat-label">Steady-State UI Frame Time</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">36 / 36</div>
+          <div class="stat-label">Automated Tests Verified</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Offline &amp; Zero Telemetry</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">1-Click</div>
+          <div class="stat-label">Safe Factory Reset Rollback</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features-section" id="features">
     <div class="container">
       <div class="section-title">
-        <h2>Everything Merged Into One Unified App</h2>
-        <p>No need to run separate utilities. NetFusion Max unites quota monitoring and multi-connection bonding in a single pane.</p>
+        <span class="section-eyebrow">BUILT FOR SPEED &amp; STABILITY</span>
+        <h2>Everything Inside NetFusion Max</h2>
+        <p>One unified, zero-lag desktop application — engineered from the ground up for gamers, power users, and metered/FUP connections.</p>
       </div>
 
-      <div class="apps-grid">
-        
-        <!-- AI Wi-Fi Optimizer Card -->
-        <div class="app-card" id="ai-optimizer">
-          <div class="app-badge badge-fusion">🧠 AI WI-FI OPTIMIZER &amp; APP PRIORITY</div>
-          <h3>Intelligent Network Prioritization</h3>
-          <p>Real-time physical radio telemetry, 0-jitter gaming modes, smart DNS benchmarking, and automated workload adaptation.</p>
-          
-          <ul class="features-list">
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Gaming Mode &amp; Bufferbloat Cut:</strong> Freezes background downloaders and steers latency-sensitive packets to the cleanest Wi-Fi route.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Physical Wi-Fi Telemetry:</strong> Live Signal %, RSSI dBm, 5 GHz/2.4 GHz band, channel, and PHY speeds from your network card.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Smart DNS Benchmarker:</strong> Tests Cloudflare, Quad9, Google, and OpenDNS in milliseconds with 1-click optimization.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Per-App Wi-Fi Priority Boost:</strong> 1-click priority for Riot Games (Valorant / LoL), Epic Games, Microsoft Edge, Chrome, Steam, or custom apps with dedicated bandwidth & bufferbloat shield.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Safe Idempotent Rollback:</strong> Pre-optimization snapshot restores DNS, TCP autotuning, and firewall rules on close or stop.</span>
-            </li>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="card-icon icon-cyan">🧠</div>
+          <h3>AI Wi-Fi Optimizer &amp; Gaming Mode</h3>
+          <p>Locks WLAN AutoConfig to eliminate 60-second background scan lag spikes, benchmarks Cloudflare/Quad9/Google/OpenDNS, fixes ISP DNS-hijacked Riot/Epic updates, and boosts chosen apps with one click.</p>
+          <ul class="card-list">
+            <li>Live radio telemetry: Signal %, RSSI dBm, Band, Channel &amp; PHY</li>
+            <li>Per-App Priority Deck with 240+ auto-scanned device apps</li>
+            <li>Single-prompt UAC batch elevation &amp; automatic rollback</li>
           </ul>
-        </div>
+        </article>
 
-        <!-- Per-Wi-Fi Tracking Card -->
-        <div class="app-card" id="per-wifi">
-          <div class="app-badge badge-guardian">📡 PER-WI-FI FUP & QUOTA TRACKER</div>
-          <h3>Individual Network Card Auditing</h3>
-          <p>See exactly how much bandwidth you spend on each individual Wi-Fi adapter or mobile hotspot, with independent FUP threshold alerts.</p>
-          
-          <ul class="features-list">
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Per-Adapter Progress Bars:</strong> Dual gauges for Daily Cap (e.g. 28 GB) and FUP warning zone (e.g. 20 GB) for each card.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Live Multi-Link Speeds:</strong> Independent real-time upload/download metrics and ping watchdog per connection.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Kernel-Level Auto-Pause:</strong> Freezes Steam, Epic Games, Riot, and Torrents automatically when any Wi-Fi nears its FUP limit.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>Midnight Auto-Reset:</strong> Smooth daily rollover at midnight with atomic zero-loss state saving.</span>
-            </li>
+        <article class="feature-card">
+          <div class="card-icon icon-green">⚡</div>
+          <h3>Speed &amp; Bufferbloat Grader</h3>
+          <p>Run a built-in throughput and latency-under-load benchmark to detect router bufferbloat and assign a clear <strong>A+ through F</strong> grade alongside a Wi-Fi channel congestion scan.</p>
+          <ul class="card-list">
+            <li>Real Mbps download test with idle vs. loaded ping delta</li>
+            <li>2.4 GHz &amp; 5 GHz BSSID congestion analyzer</li>
+            <li>Actionable cleanest-channel recommendations</li>
           </ul>
-        </div>
+        </article>
 
-        <!-- Bonding & Traffic Steering Card -->
-        <div class="app-card" id="bonding">
-          <div class="app-badge badge-fusion">🚀 MULTI-WI-FI BONDING & STEERING</div>
-          <h3>Socket Bonding & Automatic Failover</h3>
-          <p>Combine your primary Wi-Fi with phone USB tethering or a USB Wi-Fi dongle for maximum speed and rock-solid connection reliability.</p>
-          
-          <ul class="features-list">
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>⚡ Boost Mode:</strong> Round-robin channel bonding across all active adapters to maximize throughput with zero drops.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>🎛️ Control Mode:</strong> Steer bulk downloads to Wi-Fi 1, while dedicating low-latency Wi-Fi 2 exclusively to Discord, Zoom, and Games.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>TCP_NODELAY Real-Time Engine:</strong> Zero-latency interactive voice, video calls, and responsive gaming.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-              <span><strong>1-Click System Proxy:</strong> Instant OS-level WinINet broadcast routing without restarting your web browser.</span>
-            </li>
+        <article class="feature-card">
+          <div class="card-icon icon-blue">🎮</div>
+          <h3>Game &amp; Cloud Ping Matrix</h3>
+          <p>Concurrently probes 8 major gaming and infrastructure endpoints in under a second so you can spot ISP routing issues immediately before queuing a ranked match.</p>
+          <ul class="card-list">
+            <li>Riot Games, Steam, Discord, Twitch, GitHub &amp; DNS resolvers</li>
+            <li>Color-coded latency &amp; live jitter calculation</li>
+            <li>Side-by-side live Throughput &amp; Latency sparkline charts</li>
           </ul>
-        </div>
+        </article>
 
+        <article class="feature-card">
+          <div class="card-icon icon-purple">🚀</div>
+          <h3>Multi-Wi-Fi Bonding &amp; Steering</h3>
+          <p>Combine your primary Wi-Fi with USB phone tethering or a second Wi-Fi dongle using Boost Mode, or steer heavy traffic away from gaming adapters in Control Mode.</p>
+          <ul class="card-list">
+            <li>Boost Mode: Round-robin multi-socket channel bonding</li>
+            <li>Control Mode: Dedicate Link 2 strictly to games &amp; voice</li>
+            <li><code>TCP_NODELAY</code> relay with instant WinINet system proxy</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="card-icon icon-amber">📡</div>
+          <h3>Per-Wi-Fi FUP &amp; Quota Guardian</h3>
+          <p>Track daily GB consumption independently on every network adapter with dual FUP warning and hard-cap gauges, midnight auto-reset, and lossless kernel app freezing.</p>
+          <ul class="card-list">
+            <li>Non-destructive process freeze preserves download progress</li>
+            <li>1-click diagnostic report export (<code>.txt</code> &amp; <code>.json</code>)</li>
+            <li>Atomic state persistence prevents data loss on shutdown</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="card-icon icon-pink">🔌</div>
+          <h3>Live Socket Inspector &amp; Mini HUD</h3>
+          <p>Inspect active TCP/UDP connections in real time, terminate runaway sockets immediately via Windows <code>SetTcpEntry</code>, and keep a draggable floating Mini HUD over any game.</p>
+          <ul class="card-list">
+            <li>1-click Kill TCP on any <code>ESTABLISHED</code> connection</li>
+            <li>Always-on-top translucent Mini HUD (<code>Ctrl+M</code>)</li>
+            <li>Instant keyboard navigation (<code>Ctrl+1..8</code>, <code>F5</code>)</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Cross-Platform Setup Section -->
+  <!-- Dedicated Download Section -->
+  <section class="download-section" id="download">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-eyebrow">OFFICIAL RELEASE v2.5</span>
+        <h2>Download NetFusion Max</h2>
+        <p>Free, open-source (MIT), and verified with SHA-256 checksums. Only NetFusion Max — no bloatware, no installers, no ads.</p>
+      </div>
+
+      <div class="download-grid">
+        <!-- Windows Download Card -->
+        <div class="download-card featured">
+          <div class="dl-badge">RECOMMENDED &bull; STANDALONE</div>
+          <div class="dl-header">
+            <h3>🪟 Windows 10 / 11</h3>
+            <span class="dl-size">30.6 MB &bull; ZIP</span>
+          </div>
+          <p>Pre-compiled standalone <strong>NetFusionMax.exe</strong> with desktop icon and emergency network restore script. Double-click and run — zero Python setup required.</p>
+
+          <a href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip" class="btn-primary dl-btn" download>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path></svg>
+            Download NetFusionMax_Windows_v2.5.zip
+          </a>
+
+          <div class="checksum-box">
+            <div class="checksum-label">
+              <span>SHA-256</span>
+              <button class="copy-btn" data-copy="9BC3B56788838AC2F7EE3ECDEBC6016316AD7DA460C000F7F644B3D508CC5EDC">Copy</button>
+            </div>
+            <code>9BC3B56788838AC2F7EE3ECDEBC6016316AD7DA460C000F7F644B3D508CC5EDC</code>
+          </div>
+        </div>
+
+        <!-- macOS / Linux Download Card -->
+        <div class="download-card">
+          <div class="dl-badge secondary">CROSS-PLATFORM SOURCE</div>
+          <div class="dl-header">
+            <h3>🍎 macOS &amp; 🐧 Linux</h3>
+            <span class="dl-size">85 KB &bull; ZIP</span>
+          </div>
+          <p>Complete Python 3 source bundle including <code>netfusion_max_app.py</code>, <code>netfusion_max_engine.py</code>, <code>ai_optimizer.py</code>, and the full 36-test suite.</p>
+
+          <a href="downloads/NetFusionMax_CrossPlatform_v2.5.zip" class="btn-secondary dl-btn" download>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path></svg>
+            Download NetFusionMax_CrossPlatform_v2.5.zip
+          </a>
+
+          <div class="checksum-box">
+            <div class="checksum-label">
+              <span>SHA-256</span>
+              <button class="copy-btn" data-copy="C055A8ECF1F2FC3CCDDFD8F2E8171EEE122B684D67AC617560A547D396B69549">Copy</button>
+            </div>
+            <code>C055A8ECF1F2FC3CCDDFD8F2E8171EEE122B684D67AC617560A547D396B69549</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="release-link-row">
+        Need older builds or full release notes? <a href="https://github.com/Bader287/netsuite/releases/tag/v2.5" target="_blank" rel="noopener">View Release v2.5 on GitHub &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start Setup Section -->
   <section class="setup-section" id="setup">
     <div class="container">
       <div class="section-title">
-        <h2>Cross-Platform Compatibility & Quick Start</h2>
-        <p>Run natively on your favorite operating system with minimal requirements.</p>
+        <span class="section-eyebrow">QUICK START</span>
+        <h2>Up and Running in 30 Seconds</h2>
+        <p>Minimal setup on every operating system.</p>
       </div>
 
       <div class="setup-grid">
-        
-        <!-- Windows -->
         <div class="setup-card">
-          <h4>🪟 Windows 10 / 11 (Standalone)</h4>
+          <h4>🪟 Windows 10 / 11</h4>
           <ol>
-            <li>Download <code>NetFusionMax_Windows_v2.0.zip</code>.</li>
-            <li>Extract and double-click <strong>NetFusionMax.exe</strong>.</li>
-            <li>Runs immediately — no Python or installation required!</li>
+            <li>Download &amp; extract <code>NetFusionMax_Windows_v2.5.zip</code>.</li>
+            <li>Double-click <strong>NetFusionMax.exe</strong> to launch immediately.</li>
+            <li>Optional: Click <strong>Run as Admin</strong> inside the header for WLAN lock, DNS, and firewall boosts.</li>
           </ol>
-          <div class="code-box">NetFusionMax.exe</div>
+          <div class="code-box">
+            <span>NetFusionMax.exe</span>
+            <button class="copy-btn" data-copy="NetFusionMax.exe">Copy</button>
+          </div>
         </div>
 
-        <!-- macOS -->
         <div class="setup-card">
           <h4>🍎 macOS (Apple Silicon / Intel)</h4>
           <ol>
-            <li>Extract the cross-platform package.</li>
-            <li>Install dependencies (Python 3.8+):</li>
+            <li>Extract <code>NetFusionMax_CrossPlatform_v2.5.zip</code>.</li>
+            <li>Install the two Python 3 dependencies:</li>
+            <li>Launch NetFusion Max from terminal:</li>
           </ol>
-          <div class="code-box">pip3 install psutil customtkinter</div>
-          <ol start="3">
-            <li>Launch NetFusion Max:</li>
-          </ol>
-          <div class="code-box">python3 netfusion_max_app.py</div>
+          <div class="code-box">
+            <span>pip3 install psutil customtkinter &amp;&amp; python3 netfusion_max_app.py</span>
+            <button class="copy-btn" data-copy="pip3 install psutil customtkinter && python3 netfusion_max_app.py">Copy</button>
+          </div>
         </div>
 
-        <!-- Linux -->
         <div class="setup-card">
-          <h4>🐧 Linux (Ubuntu, Debian, Fedora, Arch)</h4>
+          <h4>🐧 Linux (Ubuntu / Debian / Arch)</h4>
           <ol>
-            <li>Ensure python3 and tkinter are installed:</li>
+            <li>Ensure <code>python3-tk</code> and <code>pip</code> are installed.</li>
+            <li>Install dependencies and launch:</li>
           </ol>
-          <div class="code-box">sudo apt install python3-tk python3-pip</div>
-          <ol start="2">
-            <li>Install Python libraries:</li>
-          </ol>
-          <div class="code-box">pip install psutil customtkinter</div>
-          <ol start="3">
-            <li>Launch:</li>
-          </ol>
-          <div class="code-box">python3 netfusion_max_app.py</div>
+          <div class="code-box">
+            <span>pip install psutil customtkinter &amp;&amp; python3 netfusion_max_app.py</span>
+            <button class="copy-btn" data-copy="pip install psutil customtkinter && python3 netfusion_max_app.py">Copy</button>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- Changelog Section -->
+  <section class="changelog-section" id="changelog">
+    <div class="container">
+      <div class="changelog-card">
+        <div class="cl-header">
+          <div>
+            <span class="section-eyebrow">RELEASE NOTES</span>
+            <h2>What's New in v2.5 (Flagship Zero-Lag Edition)</h2>
+          </div>
+          <span class="cl-date">December 19, 2026</span>
+        </div>
+        <div class="cl-grid">
+          <div class="cl-col">
+            <h4>⚡ Engine &amp; Zero-Lag UI Overhaul</h4>
+            <ul>
+              <li>Eliminated Windows GDI scroll smearing &amp; blanking with an 8-page neon sidebar architecture.</li>
+              <li>Cut steady-state UI tick time to <strong>0.02–0.56 ms</strong> via tab-aware lazy rendering and dirty-checking.</li>
+              <li>Fixed timer storms, lock deadlocks (<code>RLock</code>), and moved all OS/network tasks off the UI thread.</li>
+              <li>Added live Throughput Sparkline + Latency Timeline dual charts and keyboard shortcuts (<code>Ctrl+1..8</code>, <code>Ctrl+M</code>, <code>F5</code>).</li>
+            </ul>
+          </div>
+          <div class="cl-col">
+            <h4>🚀 6 New Pro Networking Features</h4>
+            <ul>
+              <li><strong>Speed &amp; Bufferbloat Grader</strong> with Waveform-style <code>A+</code>–<code>F</code> scoring.</li>
+              <li><strong>Game &amp; Cloud Ping Matrix</strong> concurrently probing 8 endpoints in &lt;1s.</li>
+              <li><strong>Wi-Fi Channel Congestion Analyzer</strong> for 2.4 GHz &amp; 5 GHz bands.</li>
+              <li><strong>Live Socket Inspector</strong> with 1-click <code>SetTcpEntry</code> TCP connection kill.</li>
+              <li><strong>Draggable Always-On-Top Mini HUD</strong> + 1-click <code>.txt</code>/<code>.json</code> report export.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -205,9 +512,80 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p>&copy; 2026 NetFusion Max Group &bull; Open Source, Zero-Ad, Privacy-Preserving Network Utilities.</p>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">⚡</span> <strong>NetFusion Max</strong> &bull; v2.5 Flagship Zero-Lag Edition
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/Bader287/netsuite" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Bader287/netsuite/releases/tag/v2.5" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Bader287/netsuite/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 NetFusion Max &bull; Open Source, Zero-Ad, 100% Offline Privacy-Preserving Network Command Center.</p>
     </div>
   </footer>
 
+  <script>
+    // Interactive Command Center Preview Tabs
+    document.querySelectorAll('.side-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.side-item').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.stage-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById('tab-' + btn.dataset.tab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // 1-Click Copy Buttons (Checksums & Setup Commands)
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        } catch {
+          btn.textContent = 'Select';
+        }
+      });
+    });
+
+    // OS Detection for Hero Download Buttons
+    (function () {
+      const ua = navigator.userAgent.toLowerCase();
+      const pri = document.getElementById('primary-download');
+      const priLbl = document.getElementById('primary-download-label');
+      const priMeta = document.getElementById('primary-download-meta');
+      const sec = document.getElementById('secondary-download');
+      const secLbl = document.getElementById('secondary-download-label');
+      if (!pri || !priLbl || !priMeta || !sec || !secLbl) return;
+      const isMac = ua.includes('mac os') || ua.includes('macintosh');
+      const isLinux = ua.includes('linux') && !ua.includes('android');
+      if (isMac || isLinux) {
+        pri.href = 'downloads/NetFusionMax_CrossPlatform_v2.5.zip';
+        priLbl.textContent = isMac ? 'Download NetFusion Max for macOS' : 'Download NetFusion Max for Linux';
+        priMeta.textContent = '.ZIP • 85 KB';
+        sec.href = 'https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip';
+        secLbl.textContent = 'Windows Standalone (.EXE • 30.6 MB)';
+      }
+    })();
+
+    // Mobile Nav Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+      navLinks.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => navLinks.classList.remove('open'))
+      );
+    }
+  </script>
 </body>
 </html>
