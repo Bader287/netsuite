@@ -64,19 +64,18 @@
         </a>
         <a id="android-download" href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Android_v2.5.apk" class="btn-android" download>
           <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-          <span>Download Android App (.APK &bull; 1.2 MB)</span>
+          <span>Android (.APK)</span>
         </a>
-        <a id="secondary-download" href="downloads/NetFusionMax_CrossPlatform_v2.5.zip" class="btn-secondary" download>
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-          <span id="secondary-download-label">macOS &amp; Linux (.ZIP)</span>
+        <a id="ios-download" href="ios/" class="btn-secondary">
+          <span>🍎 iPhone / iPad (.IPA &amp; DNS)</span>
         </a>
       </div>
 
       <div class="trust-bar">
         <span>🪟 Windows 10/11 (.EXE)</span>
         <span>🤖 Android 8–15 (.APK • No Root)</span>
+        <span>🍎 iPhone / iPad (.IPA + Free DoH DNS)</span>
         <span>🔒 100% Offline &bull; Zero Telemetry</span>
-        <span>✅ 43/43 PC + 6/6 Android Tests Passing</span>
       </div>
     </div>
   </section>
@@ -372,7 +371,7 @@
         <p>Free, open-source (MIT), and verified with SHA-256 checksums. Only NetFusion Max — no bloatware, no installers, no ads.</p>
       </div>
 
-      <div class="download-grid download-grid-3">
+      <div class="download-grid">
         <!-- Windows Download Card -->
         <div class="download-card featured">
           <div class="dl-badge">WINDOWS &bull; STANDALONE</div>
@@ -398,12 +397,12 @@
 
         <!-- Android Download Card -->
         <div class="download-card featured-android">
-          <div class="dl-badge android">NEW &bull; ANDROID NO-ROOT</div>
+          <div class="dl-badge android">ANDROID &bull; NO-ROOT SPLIT 4G</div>
           <div class="dl-header">
             <h3>🤖 Android 8.0 – 15</h3>
             <span class="dl-size">1.2 MB &bull; APK</span>
           </div>
-          <p>Keep your whole phone on <strong>Wi-Fi</strong> while routing <strong>only permitted apps over 4G/5G SIM</strong> — plus Boost Bonding, FUP tracker, side-by-side Wi-Fi vs. 4G ping matrix &amp; Bufferbloat grader.</p>
+          <p>Keep your whole phone on <strong>Wi-Fi</strong> while routing <strong>only permitted apps over 4G/5G SIM</strong> — plus Boost Bonding, FUP tracker, Wi-Fi vs. 4G ping matrix &amp; Bufferbloat grader.</p>
 
           <a href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Android_v2.5.apk" class="btn-android dl-btn" download>
             <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path></svg>
@@ -419,11 +418,38 @@
           </div>
         </div>
 
+        <!-- iPhone / iPad Download Card -->
+        <div class="download-card featured-ios">
+          <div class="dl-badge ios">NEW &bull; iPHONE &amp; iPAD (FREE)</div>
+          <div class="dl-header">
+            <h3>🍎 iPhone / iPad (iOS 16+)</h3>
+            <span class="dl-size">180 KB &bull; IPA + DoH</span>
+          </div>
+          <p>Native SwiftUI <strong>.IPA</strong> (install free via Sideloadly or SideStore) with AI EWMA spike detection, Speed &amp; Bufferbloat Lab, Wi-Fi/4G FUP tracker — plus <strong>1-Tap Free Encrypted DoH DNS</strong> &amp; zero-expiry Safari Web App.</p>
+
+          <div class="ios-btn-row">
+            <a href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_iOS_v2.5.ipa" class="btn-primary dl-btn" download>
+              Download iOS (.IPA)
+            </a>
+            <a href="ios/" class="btn-secondary dl-btn">
+              ⚡ Open iPhone Web App &amp; Free DoH DNS
+            </a>
+          </div>
+
+          <div class="checksum-box">
+            <div class="checksum-label">
+              <span>IPA SHA-256</span>
+              <button class="copy-btn" data-copy="8AA4D0721F3C01A2E908177C4B4CB0DDD2481636546B59C1D330E8932759465E">Copy</button>
+            </div>
+            <code>8AA4D0721F3C01A2E908177C4B4CB0DDD2481636546B59C1D330E8932759465E</code>
+          </div>
+        </div>
+
         <!-- macOS / Linux Download Card -->
         <div class="download-card">
           <div class="dl-badge secondary">CROSS-PLATFORM SOURCE</div>
           <div class="dl-header">
-            <h3>🍎 macOS &amp; 🐧 Linux</h3>
+            <h3>💻 macOS &amp; 🐧 Linux</h3>
             <span class="dl-size">90 KB &bull; ZIP</span>
           </div>
           <p>Complete Python 3 source bundle including <code>netfusion_max_app.py</code>, <code>netfusion_max_engine.py</code>, <code>ai_optimizer.py</code>, and the full 43-test suite.</p>
@@ -590,14 +616,20 @@
       const pri = document.getElementById('primary-download');
       const priLbl = document.getElementById('primary-download-label');
       const priMeta = document.getElementById('primary-download-meta');
-      const sec = document.getElementById('secondary-download');
-      const secLbl = document.getElementById('secondary-download-label');
       const andBtn = document.getElementById('android-download');
-      if (!pri || !priLbl || !priMeta || !sec || !secLbl) return;
+      const iosBtn = document.getElementById('ios-download');
+      if (!pri || !priLbl || !priMeta) return;
+      const isIOS = /iphone|ipad|ipod/.test(ua);
       const isAndroid = ua.includes('android');
-      const isMac = ua.includes('mac os') || ua.includes('macintosh');
+      const isMac = !isIOS && (ua.includes('mac os') || ua.includes('macintosh'));
       const isLinux = ua.includes('linux') && !isAndroid;
-      if (isAndroid) {
+      if (isIOS) {
+        pri.href = 'ios/';
+        pri.removeAttribute('download');
+        priLbl.textContent = 'Open NetFusion Max for iPhone';
+        priMeta.textContent = 'Web App + .IPA + DoH';
+        if (iosBtn) iosBtn.style.display = 'none';
+      } else if (isAndroid) {
         pri.href = 'https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Android_v2.5.apk';
         priLbl.textContent = 'Download NetFusion Max for Android';
         priMeta.textContent = '.APK • 1.2 MB';
@@ -606,8 +638,6 @@
         pri.href = 'downloads/NetFusionMax_CrossPlatform_v2.5.zip';
         priLbl.textContent = isMac ? 'Download NetFusion Max for macOS' : 'Download NetFusion Max for Linux';
         priMeta.textContent = '.ZIP • 90 KB';
-        sec.href = 'https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip';
-        secLbl.textContent = 'Windows Standalone (.EXE • 30.8 MB)';
       }
     })();
 

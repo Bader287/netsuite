@@ -18,6 +18,7 @@
 | :--- | :--- | :--- | :--- |
 | **Windows 10 / 11** | Standalone Executable (`.exe`) | 30.8 MB | [Download NetFusionMax_Windows_v2.5.zip](https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Windows_v2.5.zip) |
 | **Android 8.0 – 15** | Signed APK (No Root • Wi-Fi + 4G Per-App Split) | 1.2 MB | [Download NetFusionMax_Android_v2.5.apk](https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_Android_v2.5.apk) |
+| **iPhone / iPad (iOS 16+)** | Native SwiftUI `.IPA` + Free Encrypted DoH DNS + Web App | 180 KB | [Download NetFusionMax_iOS_v2.5.ipa](https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_iOS_v2.5.ipa) &bull; [iPhone Web App &amp; DoH DNS](https://netsuite-one.vercel.app/ios/) |
 | **macOS & Linux** | Python Cross-Platform Source | 90 KB | [Download NetFusionMax_CrossPlatform_v2.5.zip](https://netsuite-one.vercel.app/downloads/NetFusionMax_CrossPlatform_v2.5.zip) |
 
 ---

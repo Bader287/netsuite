@@ -902,6 +902,23 @@ code {
   border-color: rgba(0, 255, 136, 0.4);
 }
 
+.download-card.featured-ios {
+  border-color: rgba(168, 85, 247, 0.45);
+  box-shadow: 0 12px 45px rgba(168, 85, 247, 0.1);
+}
+
+.dl-badge.ios {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.42);
+}
+
+.ios-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .download-card {
   background: var(--bg-card-solid);
   border: 1px solid var(--border);
