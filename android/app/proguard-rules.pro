@@ -1,0 +1,2 @@
+-keep class com.netfusionmax.android.** { *; }
+-dontwarn kotlin.jvm.functions.**
