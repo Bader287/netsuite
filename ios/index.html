@@ -131,13 +131,55 @@
   </section>
 
   <!-- Native SwiftUI IPA Download -->
-  <section class="card">
+  <section class="card" id="ipa-guide">
     <div class="eyebrow">🍎 NATIVE SWIFTUI iOS APP (.IPA)</div>
-    <h2>Sideloadable iOS App (Sideloadly / SideStore)</h2>
-    <p class="sub">Includes native Wi-Fi vs. 4G byte FUP monitor, AI EWMA spike detector, Speed &amp; Bufferbloat Lab, and Ping Matrix.</p>
-    <a class="btn btn-outline" href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_iOS_v2.5.ipa" download>
-      ⬇ Download NetFusionMax_iOS_v2.5.ipa
+    <h2>Full iPhone App — Divided Mode, Boost Mode &amp; AI Lab</h2>
+    <p class="sub">Includes <strong>Divided Mode (Wi-Fi + 4G Split)</strong>, <strong>Boost Mode (Wi-Fi + 4G Bonding)</strong>, Wi-Fi vs. 4G FUP monitor, AI EWMA spike detector, Speed &amp; Bufferbloat Lab, and 8-Server Ping Matrix.</p>
+    <a class="btn btn-cyan" href="https://github.com/Bader287/netsuite/releases/download/v2.5/NetFusionMax_iOS_v2.5.ipa" download>
+      ⬇ Download NetFusionMax_iOS_v2.5.ipa (180 KB)
     </a>
+  </section>
+
+  <!-- Full Step-by-Step iOS Installation Guide -->
+  <section class="card" id="install-guide">
+    <div class="eyebrow">📘 COMPLETE FREE iOS INSTALLATION GUIDE</div>
+    <h2>How to Install on iPhone / iPad (100% Free)</h2>
+    <p class="sub">Apple does not allow installing unsigned <code>.ipa</code> files directly from the Files app. Choose the free method you prefer below:</p>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:12px;">
+      <div style="font-size:0.78rem;font-weight:800;color:var(--green);margin-bottom:6px;">METHOD A — SIDESTORE (BEST • NO PC NEEDED AFTER 1ST SETUP)</div>
+      <ol style="padding-left:18px;font-size:0.83rem;color:var(--text);display:flex;flex-direction:column;gap:6px;">
+        <li>Tap <strong>Download NetFusionMax_iOS_v2.5.ipa</strong> above so it saves in your iPhone <strong>Files &rarr; Downloads</strong> folder.</li>
+        <li>On your iPhone, download <strong>LocalDevVPN</strong> from the iOS App Store, open it, and tap <strong>Allow</strong> to enable it.</li>
+        <li>On a Windows/Mac PC <em>(one time only)</em>, download <strong>iloader</strong> from <a href="https://docs.sidestore.io" target="_blank" rel="noopener" style="color:var(--cyan);">docs.sidestore.io</a>, connect your iPhone via USB, tap <strong>Trust</strong>, sign in with your free Apple ID, and click <strong>Install SideStore (Stable)</strong>.</li>
+        <li>On iPhone, open <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> &rarr; tap your Apple ID &rarr; <strong>Trust</strong>. Then open <strong>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</strong> &rarr; toggle <strong>ON</strong> (restart if prompted).</li>
+        <li>Turn <strong>LocalDevVPN ON</strong> &rarr; open <strong>SideStore</strong> &rarr; sign in with the same Apple ID &rarr; go to <strong>My Apps &rarr; +</strong> &rarr; select <code>NetFusionMax_iOS_v2.5.ipa</code> from Downloads!</li>
+      </ol>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:8px;">Free Apple IDs refresh every 7 days — SideStore refreshes automatically over Wi-Fi right on your iPhone (no PC needed).</p>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:12px;">
+      <div style="font-size:0.78rem;font-weight:800;color:var(--cyan);margin-bottom:6px;">METHOD B — SIDELOADLY (FASTEST FROM WINDOWS / MAC)</div>
+      <ol style="padding-left:18px;font-size:0.83rem;color:var(--text);display:flex;flex-direction:column;gap:6px;">
+        <li>Download <strong>Sideloadly</strong> from <a href="https://sideloadly.io" target="_blank" rel="noopener" style="color:var(--cyan);">sideloadly.io</a> (on Windows, also install Apple's direct iTunes &amp; iCloud linked there).</li>
+        <li>Connect your iPhone via USB, tap <strong>Trust</strong>, drag &amp; drop <code>NetFusionMax_iOS_v2.5.ipa</code> into Sideloadly, enter your free Apple ID, and click <strong>Start</strong>.</li>
+        <li>On iPhone, Trust your Apple ID in <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> and enable <strong>Developer Mode</strong> in <strong>Privacy &amp; Security</strong>.</li>
+      </ol>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:12px;">
+      <div style="font-size:0.78rem;font-weight:800;color:var(--amber);margin-bottom:6px;">⚡ ACTIVATE DIVIDED &amp; BOOST MODE INSIDE THE APP</div>
+      <ol style="padding-left:18px;font-size:0.83rem;color:var(--text);display:flex;flex-direction:column;gap:6px;">
+        <li>Keep both <strong>Wi-Fi</strong> and <strong>Mobile Data (4G/5G)</strong> turned ON.</li>
+        <li>Open <strong>NetFusion Max</strong> &rarr; tap the <strong>4G / Boost</strong> tab &rarr; choose <strong>Divided Mode</strong> (toggle ON only your permitted 4G apps) or <strong>Boost Mode</strong> &rarr; tap <strong>Start Divided / Boost Engine</strong>.</li>
+        <li>Open iPhone <strong>Settings &rarr; Wi-Fi &rarr; tap (i)</strong> next to your Wi-Fi &rarr; scroll to <strong>Configure Proxy &rarr; Manual</strong> &rarr; set Server: <code>127.0.0.1</code> and Port: <code>8888</code> &rarr; tap <strong>Save</strong>.</li>
+      </ol>
+    </div>
+
+    <div style="background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.3);border-radius:12px;padding:13px;">
+      <div style="font-size:0.78rem;font-weight:800;color:var(--green);margin-bottom:4px;">METHOD C — NO PC AT ALL (INSTANT &amp; NEVER EXPIRES)</div>
+      <p style="font-size:0.82rem;color:var(--muted);">In <strong>Safari</strong> on this page, tap <strong>Share (&uarr;) &rarr; Add to Home Screen</strong> for the permanent iPhone Web App, and tap <strong>Install iPhone Encrypted DNS Profile</strong> at the top for native Cloudflare DoH DNS.</p>
+    </div>
   </section>
 
   <a class="back" href="../">&larr; Back to NetFusion Max Downloads</a>
