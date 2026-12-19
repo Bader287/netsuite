@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable
 
 enum class RoutingMode(val title: String, val subtitle: String) {
     CONTROL_4G_SPLIT(
-        "Control Mode (Wi-Fi + 4G Split)",
+        "Divided Mode (Wi-Fi + 4G Split)",
         "Whole phone stays on Wi-Fi. Only your permitted apps use 4G/5G."
     ),
     BOOST_BONDING(

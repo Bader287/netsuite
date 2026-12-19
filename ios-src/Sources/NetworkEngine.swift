@@ -68,11 +68,24 @@ final class NetworkEngine: ObservableObject {
     @Published var bloatResult: BufferbloatSummary?
     @Published var bloatBusy: Bool = false
 
+    // Divided Mode & Boost Mode Local Split Proxy (127.0.0.1:8888)
+    @Published var routingMode: IosRoutingMode = .divided4gSplit
+    @Published var autoFailover: Bool = true
+    @Published var permittedPresetIds: Set<String> = ["riot", "discord"]
+    @Published var blockedPresetIds: Set<String> = []
+    @Published var custom4gDomains: Set<String> = []
+    @Published var proxyRunning: Bool = false
+    @Published var proxyTunnels: Int = 0
+    @Published var routed4gBytes: UInt64 = 0
+    @Published var routedWifiBytes: UInt64 = 0
+    @Published var blockedRequests: UInt64 = 0
+
     // FUP Quotas (persisted via UserDefaults)
     @Published var wifiFupWarningGb: Double = 20.0
     @Published var wifiDailyCapGb: Double = 28.0
     @Published var cellDailyCapGb: Double = 2.0
 
+    private let splitProxy = LocalSplitProxy(port: 8888)
     private let monitor = NWPathMonitor()
     private let monitorQueue = DispatchQueue(label: "com.netfusionmax.ios.path")
     private var timer: Timer?
@@ -95,13 +108,109 @@ final class NetworkEngine: ObservableObject {
 
     init() {
         loadQuotas()
-        appendLog("INFO", "NetFusion Max iOS AI Engine initialized.")
+        splitProxy.onStatsChange = { [weak self] running, tunnels, cellB, wifiB, blocked in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.proxyRunning = running
+                self.proxyTunnels = tunnels
+                self.routed4gBytes = cellB
+                self.routedWifiBytes = wifiB
+                self.blockedRequests = blocked
+            }
+        }
+        syncProxyRules()
+        appendLog("INFO", "NetFusion Max iOS AI + Divided/Boost Split Engine initialized.")
         startMonitoring()
     }
 
     deinit {
+        splitProxy.stop()
         timer?.invalidate()
         monitor.cancel()
+    }
+
+    func syncProxyRules() {
+        splitProxy.updateRules(
+            mode: routingMode,
+            autoFailover: autoFailover,
+            permittedPresetIds: permittedPresetIds,
+            blockedPresetIds: blockedPresetIds,
+            customDomains: custom4gDomains
+        )
+    }
+
+    func toggleProxyEngine() {
+        if proxyRunning {
+            splitProxy.stop()
+            appendLog("INFO", "Stopped local Wi-Fi/4G split engine.")
+        } else {
+            syncProxyRules()
+            _ = splitProxy.start()
+            appendLog("ACTION", "Started \(routingMode.title) on 127.0.0.1:8888.")
+        }
+    }
+
+    func setRoutingMode(_ mode: IosRoutingMode) {
+        routingMode = mode
+        UserDefaults.standard.set(mode.rawValue, forKey: "nfm_ios_mode")
+        syncProxyRules()
+        appendLog("ACTION", "Switched mode -> \(mode.title).")
+    }
+
+    func setAutoFailover(_ enabled: Bool) {
+        autoFailover = enabled
+        UserDefaults.standard.set(enabled, forKey: "nfm_ios_failover")
+        syncProxyRules()
+    }
+
+    func togglePermittedPreset(_ id: String) {
+        if permittedPresetIds.contains(id) {
+            permittedPresetIds.remove(id)
+        } else {
+            permittedPresetIds.insert(id)
+            blockedPresetIds.remove(id)
+        }
+        saveRoutingRules()
+        syncProxyRules()
+    }
+
+    func toggleBlockedPreset(_ id: String) {
+        if blockedPresetIds.contains(id) {
+            blockedPresetIds.remove(id)
+        } else {
+            blockedPresetIds.insert(id)
+            permittedPresetIds.remove(id)
+        }
+        saveRoutingRules()
+        syncProxyRules()
+    }
+
+    func addCustomDomain(_ raw: String) {
+        let cleaned = raw
+            .lowercased()
+            .replacingOccurrences(of: "https://", with: "")
+            .replacingOccurrences(of: "http://", with: "")
+            .split(separator: "/").first
+            .map(String.init)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !cleaned.isEmpty, cleaned.contains(".") else { return }
+        custom4gDomains.insert(cleaned)
+        saveRoutingRules()
+        syncProxyRules()
+        appendLog("ACTION", "Added \(cleaned) -> Permitted 4G route.")
+    }
+
+    func removeCustomDomain(_ domain: String) {
+        custom4gDomains.remove(domain)
+        saveRoutingRules()
+        syncProxyRules()
+    }
+
+    private func saveRoutingRules() {
+        let d = UserDefaults.standard
+        d.set(Array(permittedPresetIds), forKey: "nfm_ios_4g_presets")
+        d.set(Array(blockedPresetIds), forKey: "nfm_ios_blocked_presets")
+        d.set(Array(custom4gDomains), forKey: "nfm_ios_custom_domains")
     }
 
     func loadQuotas() {
@@ -109,6 +218,15 @@ final class NetworkEngine: ObservableObject {
         if d.double(forKey: "nfm_wifi_fup") > 0 { wifiFupWarningGb = d.double(forKey: "nfm_wifi_fup") }
         if d.double(forKey: "nfm_wifi_cap") > 0 { wifiDailyCapGb = d.double(forKey: "nfm_wifi_cap") }
         if d.double(forKey: "nfm_cell_cap") > 0 { cellDailyCapGb = d.double(forKey: "nfm_cell_cap") }
+        if let mStr = d.string(forKey: "nfm_ios_mode"), let m = IosRoutingMode(rawValue: mStr) {
+            routingMode = m
+        }
+        if d.object(forKey: "nfm_ios_failover") != nil {
+            autoFailover = d.bool(forKey: "nfm_ios_failover")
+        }
+        if let p = d.stringArray(forKey: "nfm_ios_4g_presets") { permittedPresetIds = Set(p) }
+        if let b = d.stringArray(forKey: "nfm_ios_blocked_presets") { blockedPresetIds = Set(b) }
+        if let c = d.stringArray(forKey: "nfm_ios_custom_domains") { custom4gDomains = Set(c) }
     }
 
     func saveQuotas() {
@@ -127,6 +245,14 @@ final class NetworkEngine: ObservableObject {
     }
 
     func factoryReset() {
+        splitProxy.stop()
+        routingMode = .divided4gSplit
+        autoFailover = true
+        permittedPresetIds = []
+        blockedPresetIds = []
+        custom4gDomains = []
+        saveRoutingRules()
+        syncProxyRules()
         wifiFupWarningGb = 20.0
         wifiDailyCapGb = 28.0
         cellDailyCapGb = 2.0

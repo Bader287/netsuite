@@ -16,6 +16,8 @@ struct ContentView: View {
         TabView {
             DashboardTab()
                 .tabItem { Label("AI Dashboard", systemImage: "bolt.shield.fill") }
+            SplitBoostTab()
+                .tabItem { Label("4G / Boost", systemImage: "arrow.triangle.branch") }
             SpeedLabTab()
                 .tabItem { Label("Speed Lab", systemImage: "speedometer") }
             FupTab()
@@ -24,6 +26,179 @@ struct ContentView: View {
                 .tabItem { Label("DNS Shield", systemImage: "lock.shield.fill") }
         }
         .tint(neonCyan)
+    }
+}
+
+struct SplitBoostTab: View {
+    @EnvironmentObject var engine: NetworkEngine
+    @State private var customDomainText: String = ""
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 14) {
+                    // Engine Start / Stop Card
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Text(engine.proxyRunning ? "● ENGINE ACTIVE (127.0.0.1:8888)" : "○ LOCAL SPLIT ENGINE READY")
+                                .font(.caption2.monospaced().bold())
+                                .foregroundColor(engine.proxyRunning ? neonGreen : neonCyan)
+                            Spacer()
+                            Text("\(engine.proxyTunnels) tunnels")
+                                .font(.caption2.monospaced())
+                                .foregroundColor(.gray)
+                        }
+                        Text(engine.routingMode.title)
+                            .font(.headline).foregroundColor(.white)
+                        Text(engine.routingMode.subtitle)
+                            .font(.caption).foregroundColor(.gray)
+
+                        Button {
+                            engine.toggleProxyEngine()
+                        } label: {
+                            Text(engine.proxyRunning ? "Stop Divided / Boost Engine" : "▶ Start Divided / Boost Engine")
+                                .font(.subheadline.bold())
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
+                                .background(engine.proxyRunning ? neonCoral : neonCyan)
+                                .foregroundColor(engine.proxyRunning ? .white : bgObsidian)
+                                .cornerRadius(12)
+                        }
+
+                        HStack {
+                            KpiTile(title: "4G ROUTED", value: NetworkEngine.formatBytes(engine.routed4gBytes), accent: neonGreen)
+                            KpiTile(title: "WI-FI ROUTED", value: NetworkEngine.formatBytes(engine.routedWifiBytes), accent: neonCyan)
+                            KpiTile(title: "BLOCKED", value: "\(engine.blockedRequests)", accent: neonCoral)
+                        }
+                    }
+                    .padding(16)
+                    .background(bgCard)
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke((engine.proxyRunning ? neonGreen : neonCyan).opacity(0.45), lineWidth: 1))
+                    .cornerRadius(16)
+
+                    // Mode Switcher (Divided Mode vs Boost Mode)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("ROUTING MODE").font(.caption2.monospaced().bold()).foregroundColor(neonCyan)
+                        ForEach(IosRoutingMode.allCases) { m in
+                            let active = engine.routingMode == m
+                            Button {
+                                engine.setRoutingMode(m)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(m.title).font(.subheadline.bold()).foregroundColor(.white)
+                                    Text(m.subtitle).font(.caption).foregroundColor(.gray).multilineTextAlignment(.leading)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(12)
+                                .background(active ? neonCyan.opacity(0.14) : bgSurface)
+                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(active ? neonCyan : borderSubtle, lineWidth: 1))
+                                .cornerRadius(12)
+                            }
+                        }
+                        Toggle(isOn: Binding(
+                            get: { engine.autoFailover },
+                            set: { engine.setAutoFailover($0) }
+                        )) {
+                            VStack(alignment: .leading) {
+                                Text("Automatic Wi-Fi ↔ 4G Failover").font(.subheadline.bold()).foregroundColor(.white)
+                                Text("Seamlessly falls back if either link drops").font(.caption2).foregroundColor(.gray)
+                            }
+                        }
+                        .tint(neonCyan)
+                    }
+                    .padding(16)
+                    .background(bgCard)
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(borderSubtle, lineWidth: 1))
+                    .cornerRadius(16)
+
+                    // 1-Step iPhone Wi-Fi Proxy Guide
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("📱 ENABLE ON iPHONE (ONE-TIME)").font(.caption2.monospaced().bold()).foregroundColor(neonAmber)
+                        Text("Open iPhone Settings → Wi-Fi → tap (i) on your Wi-Fi → Configure Proxy → Manual → Server: 127.0.0.1  Port: 8888 → Save. Keep Mobile Data ON.")
+                            .font(.caption).foregroundColor(.gray)
+                    }
+                    .padding(14)
+                    .background(neonAmber.opacity(0.08))
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(neonAmber.opacity(0.4), lineWidth: 1))
+                    .cornerRadius(12)
+
+                    // Permitted 4G Apps / Services & FUP Block List
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("PERMITTED 4G APPS & FUP BLOCKS").font(.caption2.monospaced().bold()).foregroundColor(neonCyan)
+                        Text("In Divided Mode, whole phone stays on Wi-Fi — toggle 4G ON only for permitted apps, or tap ⛔ to block (0 B).")
+                            .font(.caption).foregroundColor(.gray)
+
+                        ForEach(LocalSplitProxy.appPresets) { preset in
+                            let is4g = engine.permittedPresetIds.contains(preset.id)
+                            let isBlk = engine.blockedPresetIds.contains(preset.id)
+                            HStack(spacing: 10) {
+                                Text(preset.icon).font(.title3)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(preset.name).font(.subheadline.bold()).foregroundColor(.white)
+                                    Text(isBlk ? "BLOCKED (0 B)" : (is4g ? "4G / 5G PERMITTED" : "Wi-Fi (Default)"))
+                                        .font(.caption2)
+                                        .foregroundColor(isBlk ? neonCoral : (is4g ? neonGreen : .gray))
+                                }
+                                Spacer()
+                                Button {
+                                    engine.toggleBlockedPreset(preset.id)
+                                } label: {
+                                    Image(systemName: "nosign")
+                                        .foregroundColor(isBlk ? neonCoral : .gray)
+                                        .padding(6)
+                                }
+                                Toggle("", isOn: Binding(
+                                    get: { is4g },
+                                    set: { _ in engine.togglePermittedPreset(preset.id) }
+                                ))
+                                .labelsHidden()
+                                .tint(neonGreen)
+                            }
+                            .padding(10)
+                            .background(isBlk ? neonCoral.opacity(0.12) : (is4g ? neonGreen.opacity(0.10) : bgSurface))
+                            .cornerRadius(10)
+                        }
+
+                        // Custom Domain Input
+                        HStack(spacing: 8) {
+                            TextField("Add custom domain (e.g. openai.com)", text: $customDomainText)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                                .padding(10)
+                                .background(bgSurface)
+                                .cornerRadius(8)
+                                .font(.caption)
+                            Button("Add 4G") {
+                                engine.addCustomDomain(customDomainText)
+                                customDomainText = ""
+                            }
+                            .padding(.horizontal, 12).padding(.vertical, 10)
+                            .background(neonCyan).foregroundColor(bgObsidian)
+                            .font(.caption.bold()).cornerRadius(8)
+                        }
+
+                        if !engine.custom4gDomains.isEmpty {
+                            ForEach(Array(engine.custom4gDomains).sorted(), id: \.self) { dom in
+                                HStack {
+                                    Text("🌐 \(dom) → 4G").font(.caption.monospaced()).foregroundColor(neonGreen)
+                                    Spacer()
+                                    Button("Remove") { engine.removeCustomDomain(dom) }
+                                        .font(.caption2).foregroundColor(neonCoral)
+                                }
+                                .padding(8).background(bgSurface).cornerRadius(8)
+                            }
+                        }
+                    }
+                    .padding(16)
+                    .background(bgCard)
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(borderSubtle, lineWidth: 1))
+                    .cornerRadius(16)
+                }
+                .padding(16)
+            }
+            .background(bgObsidian)
+            .navigationTitle("Divided & Boost Mode")
+        }
     }
 }
 
